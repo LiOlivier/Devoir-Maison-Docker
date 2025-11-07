@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Jeu : Classe IP</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background-color: #f6f8fa;
+            color: #333;
+            text-align: center;
+        }
+        h1 {
+            color: #2c3e50;
+        }
+        form {
+            margin-top: 20px;
+        }
+        .message {
+            font-weight: bold;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Jeu : Trouve la classe d'une adresse IP</h1>
+    <p>Adresse IP : <strong>{{ ip }}</strong></p>
+
+    <form method="POST">
+        <input type="hidden" name="ip" value="{{ ip }}">
+        <p>Choisis la classe de cette IP :</p>
+
+        <label>
+            <input type="radio" name="answer" value="A" required> A
+        </label>
+        <label>
+            <input type="radio" name="answer" value="B"> B
+        </label>
+        <label>
+            <input type="radio" name="answer" value="C"> C
+        </label>
+        <label>
+            <input type="radio" name="answer" value="D"> D
+        </label><br><br>
+
+        <button type="submit">Valider</button>
+        <button type="submit" name="action" value="new" formnovalidate>Nouvelle IP</button>
+    </form>
+
+    {% if message %}
+        {% set is_error = "Mauvaise" in message %}
+        <p class="message" style="color: {{ 'red' if is_error else 'green' }};">    
+            {{ message
+                | replace('. ', '.<br>')
+                | replace('! ', '!<br>')
+                | safe }}
+        </p>
+    {% endif %}
+
+</body>
+</html>

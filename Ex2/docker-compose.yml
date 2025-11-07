@@ -1,0 +1,58 @@
+version: "3.8"
+
+services:
+  web:
+    build: ./web
+    container_name: web
+    ports:
+      - "80:80"
+    volumes:
+      - ./web:/app
+    networks:
+      - front
+      - back
+    depends_on:
+      - db
+
+  adminer:
+    build: ./adminer
+    container_name: adminer
+    ports:
+      - "8080:8080"
+    networks:
+      - front
+      - back
+    depends_on:
+      - db
+
+  db:
+    build: ./db
+    container_name: db
+    expose:
+      - "3306"  
+    networks:
+      - back
+    environment:
+      MYSQL_ROOT_PASSWORD: secret
+      MYSQL_DATABASE: messages
+      MYSQL_USER: user
+      MYSQL_PASSWORD: pass
+    volumes:
+      - db_data:/var/lib/mysql
+
+  router:
+    build: ./router
+    container_name: router
+    cap_add:
+      - NET_ADMIN
+    privileged: true
+    networks:
+      - front
+      - back
+
+networks:
+  front:
+  back:
+
+volumes:
+  db_data:
